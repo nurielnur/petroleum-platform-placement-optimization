@@ -8,10 +8,10 @@ height = width = 1000
 area_colour = (245, 206, 66)
 area = Area(height, width, area_colour)
 
-number_of_wells = 75
+number_of_wells = 45
 well_potential = 200
 well_recovery_rate = 1
-centers = 5
+centers = 3
 
 def create_random_well_data(number_of_wells : int, lower_bound : int, upper_bound : int):
     well_coords = np.random.randint(lower_bound, upper_bound, (number_of_wells, 2))
@@ -64,14 +64,14 @@ def simulate():
     well_coords = create_centered_well_data(number_of_wells, centers, 0, height)
     wells = []
     for coord in well_coords:
-        wells.append(Reservoir(coord[0], coord[1], well_potential, well_recovery_rate, radius = 2))
+        wells.append(Reservoir(coord[0], coord[1], well_potential, well_recovery_rate))
 
     cv2.namedWindow("Area", cv2.WINDOW_NORMAL)
     cv2.resizeWindow("Area", (height, width))
 
     area_image = np.ones(shape = (area.width, area.height, 3), dtype = np.float16) * area.colour
     for well in wells:
-        cv2.circle(area_image, (well.x_coordinate, well.y_coordinate), well.radius, well.colour, -1)
+        cv2.circle(area_image, (well.x_coordinate, well.y_coordinate), 2, well.colour, -1)
 
     kmeans = KMeans(n_clusters = centers)
     kmeans.fit(well_coords)
@@ -90,7 +90,7 @@ def simulate():
         cv2.circle(area_image, (platform.x_coordinate, platform.y_coordinate), 5, platform.colour, -1)
 
     for point1, point2, distance in distances:
-        cv2.line(area_image, point1, point2, (255, 0, 0), thickness = 1)
+        cv2.line(area_image, point1, point2, (255, 0, 0), thickness = 2)
 
     while True:
         cv2.imshow("Area", area_image/255)
