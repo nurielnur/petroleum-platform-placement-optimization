@@ -2,16 +2,16 @@ import numpy as np
 from objects import Reservoir, Area, Platform
 import cv2
 from sklearn.cluster import KMeans
-
+from collections import defaultdict
 
 height = width = 1000
 area_colour = (245, 206, 66)
 area = Area(height, width, area_colour)
 
-number_of_wells = 45
+number_of_wells = 150
 well_potential = 200
 well_recovery_rate = 1
-centers = 3
+centers = 9
 
 def create_random_well_data(number_of_wells : int, lower_bound : int, upper_bound : int):
     well_coords = np.random.randint(lower_bound, upper_bound, (number_of_wells, 2))
@@ -57,6 +57,91 @@ def shortest_path(centers : list, first_point : tuple):
     distances.sort(key = lambda x : x[2])
     return distances[:len(centers)]
 
+def prim_MST(centers : list, first_point : tuple):
+    all_points = [first_point] + centers.tolist()
+    print("all points = ", all_points)
+    # distances = defaultdict(lambda : np.inf)
+    distances = np.ones(shape = (len(all_points), len(all_points))) * np.inf
+    for i in range(len(all_points)):
+        for j in range(len(all_points)):
+            if i == j:
+                continue
+            distances[i,j] = calc_euclidian_distance(all_points[i], all_points[j])
+
+    max_val = np.max(distances)
+    argmins = []
+    included_indexes = []
+    print("distances = \n", distances)
+    for i in range(len(all_points) - 1):
+        arg_min = np.unravel_index(distances.argmin(), distances.shape)
+        distances[arg_min] = max_val
+        argmins.append(arg_min)
+        print(argmins)
+
+        if arg_min[0] not in included_indexes and arg_min[1] not in included_indexes:
+            included_indexes.append(arg_min[0])
+            included_indexes.append(arg_min[1])
+            for index in included_indexes:
+                distances[arg_min[1], index] = max_val
+        else:
+            included_indexes.append(arg_min[0])
+            included_indexes.append(arg_min[1])
+            for index in included_indexes:
+                distances[arg_min[1], index] = max_val
+                distances[index, arg_min[1]] = max_val
+                distances[arg_min[0], index] = max_val
+                distances[index, arg_min[0]] = max_val
+
+        print(distances)
+
+    result = []
+    for points in argmins:
+        result.append([np.int16(all_points[points[0]]), np.int16(all_points[points[1]])])
+    return result
+
+
+def prim_MST2(centers : list, first_point : tuple):
+    all_points = [first_point] + centers.tolist()
+    print("all points = ", all_points)
+    distances = np.ones(shape = (len(all_points), len(all_points))) * np.inf
+    for i in range(len(all_points)):
+        for j in range(len(all_points)):
+            if i == j:
+                continue
+            distances[i,j] = calc_euclidian_distance(all_points[i], all_points[j])
+
+    max_val = np.max(distances)
+    included_indexes = []
+    arg_mins = []
+    print("dist = \n", distances)
+    for i in range(len(all_points) - 1):
+        if not included_indexes:
+            arg_min = np.unravel_index(distances.argmin(), distances.shape)
+            arg_mins.append(arg_min)
+            distances[arg_min[0], arg_min[1]] = max_val
+            distances[arg_min[1], arg_min[0]] = max_val
+            included_indexes.append(arg_min[0])
+            included_indexes.append(arg_min[1])
+            
+        else:
+            arg_min = np.unravel_index(distances[included_indexes].argmin(), distances[included_indexes].shape)
+            arg_mins.append((included_indexes[arg_min[0]], arg_min[1]))
+            included_indexes.append(arg_min[1])
+                
+        print("arg mins = ",arg_mins)
+        print("included indexes = ", included_indexes)
+        
+        for i in included_indexes:
+            for j in included_indexes:
+                distances[i, j] = max_val
+                distances[j, i] = max_val
+        print(distances)
+
+    result = []
+    for points in arg_mins:
+        result.append([np.int16(all_points[points[0]]), np.int16(all_points[points[1]])])
+    return result
+
 
 def simulate():
 
@@ -77,8 +162,11 @@ def simulate():
     kmeans.fit(well_coords)
     cluster_centers = kmeans.cluster_centers_
     print("centers = ", cluster_centers)
-    distances = shortest_path(cluster_centers, [0, 0])
-    print("distances = ", distances)
+    # distances = shortest_path(cluster_centers, [0, 0])
+    minimum_spanning_tree = prim_MST2(cluster_centers, [0, 0])
+    print("minimum_spanning_tree = ", minimum_spanning_tree)
+    # print("distance matrix = \n", distances)
+    # print("shortest path  = ", distances)
 
     platforms = []
     for center in cluster_centers:
@@ -89,8 +177,9 @@ def simulate():
         #               platform.colour, thickness = -1)
         cv2.circle(area_image, (platform.x_coordinate, platform.y_coordinate), 5, platform.colour, -1)
 
-    for point1, point2, distance in distances:
+    for index, (point1, point2) in enumerate(minimum_spanning_tree):
         cv2.line(area_image, point1, point2, (255, 0, 0), thickness = 2)
+        # cv2.putText(area_image, f"{index}", point1 + [10, 25], cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 255), 2, cv2.LINE_AA)
 
     while True:
         cv2.imshow("Area", area_image/255)
