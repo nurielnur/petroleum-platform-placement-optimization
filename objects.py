@@ -1,7 +1,5 @@
 from dataclasses import dataclass
 
-
-
 class Reservoir:
     reservoir_id = 0
     def __init__(self, x_coordinate : int, y_coordinate : int, recovery_rate : float = 1, colour : tuple = (255, 0, 0)) -> None:
@@ -13,8 +11,6 @@ class Reservoir:
         self.reservoir_id = Reservoir.reservoir_id
         self.increment_id()
         self.center = [self.x_coordinate, self.y_coordinate]
-        # self.connected_platform = None
-        # self.distance_to_platform = None
     
     def set_connected_platform_and_distance(self, platform_id, distance):
         self.connected_platform = platform_id
@@ -50,10 +46,6 @@ class Platform:
     def reset_id():
         Platform.platform_id = 0
     
-    # @property
-    # def center(self):
-    #     return [self.x_coordinate, self.y_coordinate]
-
 @dataclass
 class Area:
     height : int

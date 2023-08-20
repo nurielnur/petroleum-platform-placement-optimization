@@ -43,11 +43,6 @@ def shortest_path(centers : list, first_point : tuple):
     all_points = [first_point] + centers.tolist()
     print("all points", all_points)
     distances = []
-    # distances = {}
-    # for i in range(len(all_points) - 1):
-    #     for j in range(i+1, len(all_points)):
-    #         # distances.append(calc_euclidian_distance(all_points[i], all_points[j]))    
-    #         distances[f"{i}to{j}"] = calc_euclidian_distance(all_points[i], all_points[j])
 
     for i in range(len(all_points) - 1):
         for j in range(i+1, len(all_points)):
@@ -59,7 +54,6 @@ def shortest_path(centers : list, first_point : tuple):
 
 def prim_MST2(centers : list, first_point : tuple):
     all_points = [first_point] + centers.tolist()
-    # print("all points = ", all_points)
     distances = np.ones(shape = (len(all_points), len(all_points))) * np.inf
     for i in range(len(all_points)):
         for j in range(len(all_points)):
@@ -70,7 +64,6 @@ def prim_MST2(centers : list, first_point : tuple):
     max_val = np.max(distances)
     included_indexes = []
     arg_mins = []
-    # print("dist = \n", distances)
     for i in range(len(all_points) - 1):
         if not included_indexes:
             arg_min = np.unravel_index(distances.argmin(), distances.shape)
@@ -85,14 +78,10 @@ def prim_MST2(centers : list, first_point : tuple):
             arg_mins.append((included_indexes[arg_min[0]], arg_min[1]))
             included_indexes.append(arg_min[1])
                 
-        # print("arg mins = ",arg_mins)
-        # print("included indexes = ", included_indexes)
-        
         for i in included_indexes:
             for j in included_indexes:
                 distances[i, j] = max_val
                 distances[j, i] = max_val
-        # print(distances)
 
     result = []
     for points in arg_mins:
@@ -115,10 +104,6 @@ def calculate_cost_and_income(platforms, wells, minimum_spanning_tree, well_capa
         dist = calc_euclidian_distance(point1, point2)
         total_cost += dist * connection_cost
 
-    print("total cost = ", int(total_cost))
-    print("total income = ", well_capacity*len(wells))
-    print("Difference = ", well_capacity*len(wells) - int(total_cost))
-
     return int(total_cost), well_capacity*len(wells)
     
 
@@ -128,9 +113,8 @@ def simulate():
     well_capacity = 200
     well_recovery_rate = 1
     centers = 5
-    # well_coords = create_random_well_data(number_of_wells, 0, 500)
+
     well_coords = create_centered_well_data(number_of_wells, centers, 0, height)
-    # print(well_coords)
     wells = []
     for index, coord in enumerate(well_coords):
         wells.append(Reservoir(coord[0], coord[1], well_recovery_rate))
@@ -150,11 +134,8 @@ def simulate():
     kmeans.fit(well_coords)
     cluster_centers = kmeans.cluster_centers_
     cluster_labels = kmeans.labels_
-    print("centers = ", cluster_centers)
-    print("labels = ", cluster_labels)
 
     minimum_spanning_tree = prim_MST2(cluster_centers, [0, 0])
-    # print("minimum_spanning_tree = ", minimum_spanning_tree)
 
     platforms = []
     platform_centers = {}
@@ -165,32 +146,22 @@ def simulate():
 
     Platform.reset_id()
 
-    # for well, label in zip(wells, cluster_labels):
-    #     well.set_platform(label)    
-
     for platform in platforms:
-        # cv2.rectangle(area_image, (platform.x_coordinate - 1, platform.y_coordinate - 1, platform.x_coordinate + 1, platform.y_coordinate + 1), 
-        #               platform.colour, thickness = -1)
         cv2.circle(area_image, (platform.x_coordinate, platform.y_coordinate), 7, platform.colour, -1)
 
     for index, (point1, point2) in enumerate(minimum_spanning_tree):
         cv2.line(area_image, point1, point2, (255, 0, 0), thickness = 2)
-        # cv2.putText(area_image, f"{index}", point1 + [10, 25], cv2.FONT_HERSHEY_SIMPLEX, 2, (0, 255, 255), 2, cv2.LINE_AA)
 
     for well, label in zip(wells, cluster_labels):
         well.set_connected_platform_and_distance(label, calc_euclidian_distance(well.center, platform_centers[label]))
-        # well.distance_to_platform = calc_euclidian_distance(well.center, platform_centers[label])
         cv2.line(area_image, well.center, platform_centers[label], (0, 0, 0), thickness = 1)
-        # print(well.distance_to_platform)
-        # print(well.connected_platform)
 
     platform_cost = 100_000_000
     pipe_cost = 10_000
     connection_cost = 100_000
     well_capacity = 10_000_000
     cost, income = calculate_cost_and_income(platforms, wells, minimum_spanning_tree, well_capacity, platform_cost, pipe_cost, connection_cost)
-
-
+    
     while True:
         cv2.imshow("Area", area_image/255)
         key = cv2.waitKey(1) & 0xFF

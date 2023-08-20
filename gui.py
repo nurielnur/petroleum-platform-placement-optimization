@@ -17,7 +17,6 @@ class MyGui(QMainWindow):
         uic.loadUi("MainWindow2.ui", self)
         self.show()
         
-        # self.push_button_drawData.clicked.connect(lambda : self.create_data(num_of_centers, num_of_centers))
         self.pushButton_drawData.clicked.connect(self.create_data)
         self.pushButton_findCenters.clicked.connect(self.find_centers)
         self.pushButton_calcCostIncome.clicked.connect(self.calculate_cost_income)
@@ -39,7 +38,6 @@ class MyGui(QMainWindow):
     
 
     def create_area(self, area_colour = (66, 206, 245)):
-        # area_colour = (66, 206, 245) # Light Blue
         area = Area(self.bound, self.bound, area_colour)
         self.area_image = np.ones(shape = (area.width, area.height, 3))
         self.area_image = (self.area_image * area.colour).astype(np.uint8)
@@ -76,7 +74,6 @@ class MyGui(QMainWindow):
             self.tableWidget_costTable.setItem(index, 5, QtWidgets.QTableWidgetItem(str(well.cost)))
 
     def find_centers(self):
-        # self.is_clustered = 0
         self.tableWidget_costTable.clearContents()
         Platform.reset_id()
 
@@ -114,7 +111,6 @@ class MyGui(QMainWindow):
         elif self.comboBox_startingPoint.currentText() == "Bottom-Right":
             starting_point = [self.area_image.shape[0], self.area_image.shape[1]]
         
-        # print(starting_point)
         self.minimum_spanning_tree = prim_MST2(cluster_centers, starting_point)
 
         self.area_wplatform = self.area_image.copy()
@@ -143,10 +139,6 @@ class MyGui(QMainWindow):
         try:
             num_wells = int(self.lineEdit_numWells.text())
             num_centers = int(self.lineEdit_numCenters.text())
-            # res_cap = int(self.lineEdit_resCap.text())
-            # print("Number of Wells to be Created = ", num_wells)
-            # print("Number of Centers to be Created = ", num_centers)
-            # print("Reservoir Capacity = ", res_cap)
 
         except ValueError:
             message = QMessageBox()
