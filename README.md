@@ -55,8 +55,8 @@ Profit     = Income − Total Cost
 
 | Symbol | GUI field | Default |
 |---|---|---|
-| `C_platform` | Platform Cost | 100,000,000 |
-| `C_pipe` | Pipe Unit Cost (per unit distance) | 100,000 |
+| `C_platform` | Platform Cost (per platform) | 100,000,000 |
+| `C_pipe` | Pipe Cost (per unit distance) | 100,000 |
 | `C_connection` | Connection Cost (per unit distance) | 50,000 |
 | Reservoir Capacity | Reservoir Capacity (per well) | 10,000,000 |
 
@@ -87,10 +87,14 @@ Start the GUI:
 python gui.py
 ```
 
-1. **Data Creation:** enter the *Number of Wells* and *Number of Centers*, then click **Draw Data**.
-2. **Clustering:** choose the *Clustering Method* (K-Means), the number of *Centers* (platforms) and the *Starting Point*, then click **Find Centers**. Platforms (green), the MST network (red) and the well connections (black) are drawn on the map.
-3. **Costs & Income:** adjust the unit costs and reservoir capacity, then click **Calculate**. A dialog shows the cost, income and profit, and the results table fills in.
+The three panels at the top follow the workflow from left to right:
+
+1. **Data Creation:** enter the *Number of Wells* and *Number of Well Clusters*, then click **Draw Data**.
+2. **Clustering:** choose the *Method* (K-Means), the *Number of Platforms* and the *Starting Point*, then click **Find Centers**. Wells (red), platforms (green), the MST network (blue) and the well-to-platform pipelines (black) are drawn on the map. The legend explains the colors.
+3. **Costs & Income:** adjust the unit costs and reservoir capacity, then click **Calculate**. The *Results* panel shows the cost of operation, total income and profit (green if positive, red if negative), and the per-well table fills in.
 4. **Export Data:** saves the table to `Platform Placement Data.xlsx` in the project folder.
+
+The status bar at the bottom confirms each step.
 
 There is also a standalone OpenCV demo without the GUI:
 

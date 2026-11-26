@@ -35,6 +35,7 @@ class MyGui(QMainWindow):
                 df.at[row, column_headers[col]] = self.tableWidget_costTable.item(row, col).text()
 
         df.to_excel("Platform Placement Data.xlsx", index = False)
+        self.statusbar.showMessage("Exported data to 'Platform Placement Data.xlsx'.")
     
 
     def create_area(self, area_colour = (66, 206, 245)):
@@ -58,12 +59,13 @@ class MyGui(QMainWindow):
             return
         
         cost, income = calculate_cost_and_income(self.platforms, self.wells,  self.minimum_spanning_tree, reservoir_capacity, platform_cost, pipe_cost, connection_cost)
-        message = QMessageBox()
-        message.setWindowTitle("Warning!")
-        message.setText("Cost of Operation = {:,}\nTotal Income = {:,}\n Profit = {:,}".format(cost, income, income - cost))
-        message.exec_()
-        
-        self.tableWidget_costTable.resizeColumnsToContents()
+        profit = income - cost
+        self.label_totalCost.setText("{:,}".format(cost))
+        self.label_totalIncome.setText("{:,}".format(income))
+        self.label_profit.setText("{:,}".format(profit))
+        self.label_profit.setStyleSheet("color: {};".format("#2e7d32" if profit >= 0 else "#c62828"))
+        self.statusbar.showMessage("Calculation done. Profit = {:,}".format(profit))
+
         self.tableWidget_costTable.setRowCount(len(self.wells))
         for index, well in enumerate(self.wells):
             self.tableWidget_costTable.setItem(index, 0, QtWidgets.QTableWidgetItem(str(well.reservoir_id)))
@@ -72,6 +74,7 @@ class MyGui(QMainWindow):
             self.tableWidget_costTable.setItem(index, 3, QtWidgets.QTableWidgetItem(str(self.platform_centers[well.connected_platform])))
             self.tableWidget_costTable.setItem(index, 4, QtWidgets.QTableWidgetItem(str(well.distance_to_platform)))
             self.tableWidget_costTable.setItem(index, 5, QtWidgets.QTableWidgetItem(str(well.cost)))
+        self.tableWidget_costTable.resizeColumnsToContents()
 
     def find_centers(self):
         self.tableWidget_costTable.clearContents()
@@ -133,7 +136,8 @@ class MyGui(QMainWindow):
 
         
         self.set_image(self.area_wplatform)
-        
+        self.statusbar.showMessage("Placed {} platforms.".format(len(self.platforms)))
+
     def create_data(self):
         Reservoir.reset_id()
         try:
@@ -158,6 +162,7 @@ class MyGui(QMainWindow):
             cv2.circle(self.area_image, (well.x_coordinate, well.y_coordinate), 2, well.colour, -1)
 
         self.set_image(self.area_image)
+        self.statusbar.showMessage("Created {} wells around {} clusters.".format(num_wells, num_centers))
 
     def set_image(self, area_image):
         bytesPerLine = 3 * area_image.shape[0]

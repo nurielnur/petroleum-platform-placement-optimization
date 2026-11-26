@@ -6,641 +6,862 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1124</width>
-    <height>924</height>
+    <width>1200</width>
+    <height>940</height>
    </rect>
   </property>
+  <property name="font">
+   <font>
+    <pointsize>10</pointsize>
+   </font>
+  </property>
   <property name="windowTitle">
-   <string>MainWindow</string>
+   <string>Petroleum Platform Placement Optimization</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget {
+    background-color: #eef1f5;
+}
+
+QGroupBox {
+    background-color: #ffffff;
+    border: 2px solid #1b3a5c;
+    border-radius: 6px;
+    margin-top: 14px;
+    padding: 10px 8px 8px 8px;
+    font-weight: bold;
+    color: #1b3a5c;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    left: 10px;
+    padding: 0 4px;
+}
+QGroupBox QLabel, QGroupBox QLineEdit, QGroupBox QComboBox {
+    font-weight: normal;
+    color: #1f2933;
+}
+
+QLineEdit {
+    background-color: #ffffff;
+    border: 2px solid #4a5b6d;
+    border-radius: 3px;
+    padding: 2px 5px;
+}
+QLineEdit:focus {
+    border: 2px solid #1f6feb;
+}
+
+QComboBox {
+    background-color: #ffffff;
+    border: 2px solid #4a5b6d;
+    border-radius: 3px;
+    padding: 2px 5px;
+}
+QComboBox:focus {
+    border: 2px solid #1f6feb;
+}
+QComboBox QAbstractItemView {
+    background-color: #ffffff;
+    border: 2px solid #4a5b6d;
+    selection-background-color: #cfe0fc;
+    selection-color: #1f2933;
+}
+
+QPushButton {
+    background-color: #1f6feb;
+    color: #ffffff;
+    border: 2px solid #0f3f8f;
+    border-radius: 4px;
+    padding: 5px 12px;
+    font-weight: bold;
+}
+QPushButton:hover {
+    background-color: #1a5fd0;
+}
+QPushButton:pressed {
+    background-color: #164fb0;
+}
+QPushButton#pushButton_exportData {
+    background-color: #2e7d32;
+    border: 2px solid #1b4d1e;
+}
+QPushButton#pushButton_exportData:hover {
+    background-color: #276b2b;
+}
+QPushButton#pushButton_exportData:pressed {
+    background-color: #1f5822;
+}
+
+QTableWidget {
+    background-color: #ffffff;
+    alternate-background-color: #f3f6fa;
+    gridline-color: #9aa8b6;
+    border: 2px solid #1b3a5c;
+    selection-background-color: #cfe0fc;
+    selection-color: #1f2933;
+}
+QHeaderView::section {
+    background-color: #1b3a5c;
+    color: #ffffff;
+    padding: 4px;
+    border: none;
+    border-right: 1px solid #2d5582;
+    font-weight: bold;
+}
+
+QLabel#label_totalCost, QLabel#label_totalIncome, QLabel#label_profit {
+    font-weight: bold;
+}
+
+QFrame#frame_map {
+    border: 4px solid #1b3a5c;
+    background-color: #ffffff;
+}
+
+QStatusBar {
+    background-color: #dfe4ea;
+    color: #1f2933;
+    border-top: 2px solid #1b3a5c;
+}</string>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <layout class="QGridLayout" name="gridLayout_3">
-    <item row="0" column="0">
-     <widget class="QWidget" name="Parameters" native="true">
-      <property name="sizePolicy">
-       <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-        <horstretch>0</horstretch>
-        <verstretch>0</verstretch>
-       </sizepolicy>
+   <layout class="QVBoxLayout" name="layout_main" stretch="0,1">
+    <property name="spacing">
+     <number>10</number>
+    </property>
+    <property name="leftMargin">
+     <number>12</number>
+    </property>
+    <property name="topMargin">
+     <number>6</number>
+    </property>
+    <property name="rightMargin">
+     <number>12</number>
+    </property>
+    <property name="bottomMargin">
+     <number>6</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="layout_parameters" stretch="1,1,1">
+      <property name="spacing">
+       <number>10</number>
       </property>
-      <property name="minimumSize">
-       <size>
-        <width>1000</width>
-        <height>150</height>
-       </size>
-      </property>
-      <property name="styleSheet">
-       <string notr="true">background-color: rgb(159, 159, 159);</string>
-      </property>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QWidget" name="widget_4" native="true">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(0, 125, 250);</string>
-         </property>
-         <widget class="QLabel" name="label_4">
-          <property name="geometry">
-           <rect>
-            <x>9</x>
-            <y>9</y>
-            <width>158</width>
-            <height>24</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>15</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string>Costs &amp; Income</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_10">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>40</y>
-            <width>96</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Platform Cost</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_platformCost">
-          <property name="geometry">
-           <rect>
-            <x>171</x>
-            <y>40</y>
-            <width>81</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-          <property name="text">
-           <string>100_000_000</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_11">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>65</y>
-            <width>100</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Pipe Unit Cost</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_pipeCost">
-          <property name="geometry">
-           <rect>
-            <x>171</x>
-            <y>66</y>
-            <width>81</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-          <property name="text">
-           <string>100_000</string>
-          </property>
-         </widget>
-         <widget class="QPushButton" name="pushButton_calcCostIncome">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>150</y>
-            <width>86</width>
-            <height>29</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>13</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="styleSheet">
-           <string notr="true"/>
-          </property>
-          <property name="text">
-           <string>Calculate</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_14">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>90</y>
-            <width>121</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Connection Cost</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_connectionCost">
-          <property name="geometry">
-           <rect>
-            <x>171</x>
-            <y>93</y>
-            <width>81</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-          <property name="text">
-           <string>50_000</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_reservoirCap">
-          <property name="geometry">
-           <rect>
-            <x>170</x>
-            <y>120</y>
-            <width>81</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-          <property name="text">
-           <string>10_000_000</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_1">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>120</y>
-            <width>130</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Reservoir Capacity</string>
-          </property>
-         </widget>
-        </widget>
-       </item>
-       <item>
-        <widget class="QWidget" name="widget_3" native="true">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(0, 125, 250);</string>
-         </property>
-         <widget class="QLabel" name="label_3">
-          <property name="geometry">
-           <rect>
-            <x>9</x>
-            <y>9</y>
-            <width>103</width>
-            <height>24</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>15</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string>Clustering</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_8">
-          <property name="geometry">
-           <rect>
-            <x>11</x>
-            <y>51</y>
-            <width>128</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Clustering Method</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_9">
-          <property name="geometry">
-           <rect>
-            <x>11</x>
-            <y>106</y>
-            <width>53</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Centers</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_clusterCenters">
-          <property name="geometry">
-           <rect>
-            <x>150</x>
-            <y>110</y>
-            <width>71</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-         </widget>
-         <widget class="QPushButton" name="pushButton_findCenters">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>140</y>
-            <width>131</width>
-            <height>29</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>13</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string>Find Centers</string>
-          </property>
-         </widget>
-         <widget class="QComboBox" name="comboBox_clusteringMethod">
-          <property name="geometry">
-           <rect>
-            <x>150</x>
-            <y>50</y>
-            <width>71</width>
-            <height>18</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-          <item>
-           <property name="text">
-            <string>K-Means</string>
+      <!-- 1. Data Creation -->
+      <item>
+       <widget class="QGroupBox" name="groupBox_dataCreation">
+        <property name="title">
+         <string>1. Data Creation</string>
+        </property>
+        <layout class="QVBoxLayout" name="layout_dataCreation">
+         <item>
+          <layout class="QFormLayout" name="form_dataCreation">
+           <property name="fieldGrowthPolicy">
+            <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
            </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Weighted K-Means</string>
+           <property name="labelAlignment">
+            <set>Qt::AlignLeft|Qt::AlignVCenter</set>
            </property>
-          </item>
-         </widget>
-         <widget class="QComboBox" name="comboBox_startingPoint">
-          <property name="geometry">
-           <rect>
-            <x>150</x>
-            <y>80</y>
-            <width>71</width>
-            <height>18</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-          <item>
-           <property name="text">
-            <string>Top-Left</string>
+           <property name="horizontalSpacing">
+            <number>12</number>
            </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Bottom-Left</string>
+           <property name="verticalSpacing">
+            <number>8</number>
            </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Top-Right</string>
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_numWells">
+             <property name="text">
+              <string>Number of Wells</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_numWells</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_numWells">
+             <property name="toolTip">
+              <string>Total number of wells to generate</string>
+             </property>
+             <property name="text">
+              <string>100</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_numCenters">
+             <property name="text">
+              <string>Number of Well Clusters</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_numCenters</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEdit_numCenters">
+             <property name="toolTip">
+              <string>Number of groups the generated wells are scattered around</string>
+             </property>
+             <property name="text">
+              <string>5</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="spacer_dataCreation">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
            </property>
-          </item>
-          <item>
-           <property name="text">
-            <string>Bottom-Right</string>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>0</height>
+            </size>
            </property>
-          </item>
-         </widget>
-         <widget class="QLabel" name="label_15">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>80</y>
-            <width>131</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Starting Point</string>
-          </property>
-         </widget>
-        </widget>
-       </item>
-       <item>
-        <widget class="QWidget" name="widget" native="true">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(0, 125, 250);</string>
-         </property>
-         <widget class="QLabel" name="label">
-          <property name="geometry">
-           <rect>
-            <x>9</x>
-            <y>9</y>
-            <width>138</width>
-            <height>24</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>15</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string>Data Creation</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_6">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>60</y>
-            <width>118</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Number of Wells</string>
-          </property>
-         </widget>
-         <widget class="QLabel" name="label_7">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>100</y>
-            <width>134</width>
-            <height>19</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>12</pointsize>
-           </font>
-          </property>
-          <property name="text">
-           <string>Number of Centers</string>
-          </property>
-         </widget>
-         <widget class="QPushButton" name="pushButton_drawData">
-          <property name="geometry">
-           <rect>
-            <x>10</x>
-            <y>140</y>
-            <width>103</width>
-            <height>29</height>
-           </rect>
-          </property>
-          <property name="font">
-           <font>
-            <pointsize>13</pointsize>
-            <weight>75</weight>
-            <bold>true</bold>
-           </font>
-          </property>
-          <property name="text">
-           <string> Draw Data</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_numWells">
-          <property name="geometry">
-           <rect>
-            <x>160</x>
-            <y>60</y>
-            <width>61</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-         </widget>
-         <widget class="QLineEdit" name="lineEdit_numCenters">
-          <property name="geometry">
-           <rect>
-            <x>160</x>
-            <y>100</y>
-            <width>61</width>
-            <height>20</height>
-           </rect>
-          </property>
-          <property name="styleSheet">
-           <string notr="true">background-color: rgb(255, 255, 255);</string>
-          </property>
-         </widget>
-        </widget>
-       </item>
-      </layout>
-     </widget>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_drawData">
+           <property name="text">
+            <string>Draw Data</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <!-- 2. Clustering -->
+      <item>
+       <widget class="QGroupBox" name="groupBox_clustering">
+        <property name="title">
+         <string>2. Clustering</string>
+        </property>
+        <layout class="QVBoxLayout" name="layout_clustering">
+         <item>
+          <layout class="QFormLayout" name="form_clustering">
+           <property name="fieldGrowthPolicy">
+            <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+           </property>
+           <property name="labelAlignment">
+            <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+           </property>
+           <property name="horizontalSpacing">
+            <number>12</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>8</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_clusteringMethod">
+             <property name="text">
+              <string>Method</string>
+             </property>
+             <property name="buddy">
+              <cstring>comboBox_clusteringMethod</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="comboBox_clusteringMethod">
+             <property name="toolTip">
+              <string>Algorithm used to group wells and place platforms</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>K-Means</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Weighted K-Means</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_clusterCenters">
+             <property name="text">
+              <string>Number of Platforms</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_clusterCenters</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEdit_clusterCenters">
+             <property name="toolTip">
+              <string>Number of cluster centers, i.e. platforms to place</string>
+             </property>
+             <property name="text">
+              <string>5</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_startingPoint">
+             <property name="text">
+              <string>Starting Point</string>
+             </property>
+             <property name="buddy">
+              <cstring>comboBox_startingPoint</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="comboBox_startingPoint">
+             <property name="toolTip">
+              <string>Corner of the area where the platform network starts</string>
+             </property>
+             <item>
+              <property name="text">
+               <string>Top-Left</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Bottom-Left</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Top-Right</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Bottom-Right</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="spacer_clustering">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_findCenters">
+           <property name="text">
+            <string>Find Centers</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <!-- 3. Costs & Income -->
+      <item>
+       <widget class="QGroupBox" name="groupBox_costIncome">
+        <property name="title">
+         <string>3. Costs &amp;&amp; Income</string>
+        </property>
+        <layout class="QVBoxLayout" name="layout_costIncome">
+         <item>
+          <layout class="QFormLayout" name="form_costIncome">
+           <property name="fieldGrowthPolicy">
+            <enum>QFormLayout::AllNonFixedFieldsGrow</enum>
+           </property>
+           <property name="labelAlignment">
+            <set>Qt::AlignLeft|Qt::AlignVCenter</set>
+           </property>
+           <property name="horizontalSpacing">
+            <number>12</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>8</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_platformCost">
+             <property name="text">
+              <string>Platform Cost (per platform)</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_platformCost</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEdit_platformCost">
+             <property name="toolTip">
+              <string>Cost of building one platform</string>
+             </property>
+             <property name="text">
+              <string>100_000_000</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_pipeCost">
+             <property name="text">
+              <string>Pipe Cost (per unit distance)</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_pipeCost</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLineEdit" name="lineEdit_pipeCost">
+             <property name="toolTip">
+              <string>Cost per unit distance of pipeline between a well and its platform</string>
+             </property>
+             <property name="text">
+              <string>100_000</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_connectionCost">
+             <property name="text">
+              <string>Connection Cost (per unit distance)</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_connectionCost</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLineEdit" name="lineEdit_connectionCost">
+             <property name="toolTip">
+              <string>Cost per unit distance of pipeline between platforms (MST edges)</string>
+             </property>
+             <property name="text">
+              <string>50_000</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="label_reservoirCap">
+             <property name="text">
+              <string>Reservoir Capacity (per well)</string>
+             </property>
+             <property name="buddy">
+              <cstring>lineEdit_reservoirCap</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QLineEdit" name="lineEdit_reservoirCap">
+             <property name="toolTip">
+              <string>Income produced by each well</string>
+             </property>
+             <property name="text">
+              <string>10_000_000</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+         <item>
+          <spacer name="spacer_costIncome">
+           <property name="orientation">
+            <enum>Qt::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>20</width>
+             <height>0</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="pushButton_calcCostIncome">
+           <property name="text">
+            <string>Calculate</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
     </item>
-    <item row="1" column="0">
-     <widget class="QWidget" name="Display" native="true">
-      <property name="minimumSize">
-       <size>
-        <width>1000</width>
-        <height>650</height>
-       </size>
+    <item>
+     <layout class="QHBoxLayout" name="layout_display" stretch="0,1">
+      <property name="spacing">
+       <number>12</number>
       </property>
-      <property name="styleSheet">
-       <string notr="true">background-color: rgb(159, 159, 159);</string>
-      </property>
-      <layout class="QGridLayout" name="gridLayout_4">
-       <item row="0" column="0" rowspan="2">
-        <widget class="QLabel" name="label_displayData">
-         <property name="sizePolicy">
-          <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
-           <horstretch>0</horstretch>
-           <verstretch>0</verstretch>
-          </sizepolicy>
+      <!-- Map (fixed size: gui.py uses its width as the data boundary).
+           The border sits on a frame around the label so the label stays exactly 650x650. -->
+      <item>
+       <widget class="QFrame" name="frame_map">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <layout class="QVBoxLayout" name="layout_map">
+         <property name="spacing">
+          <number>0</number>
          </property>
-         <property name="minimumSize">
-          <size>
-           <width>650</width>
-           <height>650</height>
-          </size>
+         <property name="leftMargin">
+          <number>0</number>
          </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(255, 255, 255);</string>
+         <property name="topMargin">
+          <number>0</number>
          </property>
-         <property name="text">
-          <string/>
+         <property name="rightMargin">
+          <number>0</number>
          </property>
-         <property name="scaledContents">
-          <bool>true</bool>
+         <property name="bottomMargin">
+          <number>0</number>
          </property>
-        </widget>
-       </item>
-       <item row="1" column="1" colspan="2">
-        <widget class="QPushButton" name="pushButton_exportData">
-         <property name="font">
-          <font>
-           <pointsize>12</pointsize>
-           <weight>75</weight>
-           <bold>true</bold>
-          </font>
-         </property>
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(0, 149, 0);</string>
-         </property>
-         <property name="text">
-          <string>Export Data</string>
-         </property>
-        </widget>
-       </item>
-       <item row="0" column="1">
-        <widget class="QTableWidget" name="tableWidget_costTable">
-         <property name="styleSheet">
-          <string notr="true">background-color: rgb(255, 255, 255);
-background-color: rgb(150, 150, 150);
-border-color: rgb(0, 0, 0);
-gridline-color: rgb(0, 0, 0);</string>
-         </property>
-         <property name="sortingEnabled">
-          <bool>false</bool>
-         </property>
-         <attribute name="horizontalHeaderShowSortIndicator" stdset="0">
-          <bool>false</bool>
-         </attribute>
-         <attribute name="horizontalHeaderStretchLastSection">
-          <bool>false</bool>
-         </attribute>
-         <attribute name="verticalHeaderVisible">
-          <bool>false</bool>
-         </attribute>
-         <column>
+         <item>
+       <widget class="QLabel" name="label_displayData">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>650</width>
+          <height>650</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>650</width>
+          <height>650</height>
+         </size>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">background-color: #ffffff;</string>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <!-- Right column: legend, results, table, export -->
+      <item>
+       <layout class="QVBoxLayout" name="layout_results" stretch="0,0,1,0">
+        <property name="spacing">
+         <number>8</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="groupBox_legend">
+          <property name="title">
+           <string>Map Legend</string>
+          </property>
+          <layout class="QGridLayout" name="grid_legend">
+           <property name="horizontalSpacing">
+            <number>6</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>6</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="swatch_well">
+             <property name="minimumSize">
+              <size>
+               <width>12</width>
+               <height>12</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>12</width>
+               <height>12</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: rgb(255, 0, 0); border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="legend_well">
+             <property name="text">
+              <string>Well</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="swatch_platform">
+             <property name="minimumSize">
+              <size>
+               <width>12</width>
+               <height>12</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>12</width>
+               <height>12</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: rgb(0, 255, 0); border: 1px solid #5a8f5a; border-radius: 6px;</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QLabel" name="legend_platform">
+             <property name="text">
+              <string>Platform</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="4">
+            <widget class="QLabel" name="swatch_area">
+             <property name="minimumSize">
+              <size>
+               <width>12</width>
+               <height>12</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>12</width>
+               <height>12</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: rgb(66, 206, 245); border: 1px solid #1b3a5c;</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="5">
+            <widget class="QLabel" name="legend_area">
+             <property name="text">
+              <string>Sea Area</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="swatch_mst">
+             <property name="minimumSize">
+              <size>
+               <width>12</width>
+               <height>4</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>12</width>
+               <height>4</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: rgb(0, 0, 255);</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="legend_mst">
+             <property name="text">
+              <string>Platform Network (MST)</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="2">
+            <widget class="QLabel" name="swatch_connection">
+             <property name="minimumSize">
+              <size>
+               <width>12</width>
+               <height>2</height>
+              </size>
+             </property>
+             <property name="maximumSize">
+              <size>
+               <width>12</width>
+               <height>2</height>
+              </size>
+             </property>
+             <property name="styleSheet">
+              <string notr="true">background-color: rgb(0, 0, 0);</string>
+             </property>
+             <property name="text">
+              <string/>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="3" colspan="3">
+            <widget class="QLabel" name="legend_connection">
+             <property name="text">
+              <string>Well – Platform Pipeline</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="groupBox_results">
+          <property name="title">
+           <string>Results</string>
+          </property>
+          <layout class="QFormLayout" name="form_results">
+           <property name="horizontalSpacing">
+            <number>12</number>
+           </property>
+           <property name="verticalSpacing">
+            <number>6</number>
+           </property>
+           <item row="0" column="0">
+            <widget class="QLabel" name="label_totalCostTitle">
+             <property name="text">
+              <string>Cost of Operation</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLabel" name="label_totalCost">
+             <property name="text">
+              <string>–</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="label_totalIncomeTitle">
+             <property name="text">
+              <string>Total Income</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QLabel" name="label_totalIncome">
+             <property name="text">
+              <string>–</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="label_profitTitle">
+             <property name="text">
+              <string>Profit</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QLabel" name="label_profit">
+             <property name="text">
+              <string>–</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableWidget_costTable">
+          <property name="editTriggers">
+           <set>QAbstractItemView::NoEditTriggers</set>
+          </property>
+          <property name="alternatingRowColors">
+           <bool>true</bool>
+          </property>
+          <property name="selectionBehavior">
+           <enum>QAbstractItemView::SelectRows</enum>
+          </property>
+          <property name="sortingEnabled">
+           <bool>false</bool>
+          </property>
+          <attribute name="horizontalHeaderStretchLastSection">
+           <bool>true</bool>
+          </attribute>
+          <attribute name="verticalHeaderVisible">
+           <bool>false</bool>
+          </attribute>
+          <column>
+           <property name="text">
+            <string>Well ID</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Well Center</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Connected Platform</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Platform Center</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Distance</string>
+           </property>
+          </column>
+          <column>
+           <property name="text">
+            <string>Cost</string>
+           </property>
+          </column>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="pushButton_exportData">
           <property name="text">
-           <string>Well ID</string>
+           <string>Export Data</string>
           </property>
-          <property name="foreground">
-           <brush brushstyle="NoBrush">
-            <color alpha="255">
-             <red>0</red>
-             <green>0</green>
-             <blue>0</blue>
-            </color>
-           </brush>
-          </property>
-         </column>
-         <column>
-          <property name="text">
-           <string>Well Center</string>
-          </property>
-         </column>
-         <column>
-          <property name="text">
-           <string>Connected Platform</string>
-          </property>
-         </column>
-         <column>
-          <property name="text">
-           <string>Platform Center</string>
-          </property>
-         </column>
-         <column>
-          <property name="text">
-           <string>Distance</string>
-          </property>
-         </column>
-         <column>
-          <property name="text">
-           <string>Cost</string>
-          </property>
-         </column>
-        </widget>
-       </item>
-      </layout>
-     </widget>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
     </item>
    </layout>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
+ <tabstops>
+  <tabstop>lineEdit_numWells</tabstop>
+  <tabstop>lineEdit_numCenters</tabstop>
+  <tabstop>pushButton_drawData</tabstop>
+  <tabstop>comboBox_clusteringMethod</tabstop>
+  <tabstop>lineEdit_clusterCenters</tabstop>
+  <tabstop>comboBox_startingPoint</tabstop>
+  <tabstop>pushButton_findCenters</tabstop>
+  <tabstop>lineEdit_platformCost</tabstop>
+  <tabstop>lineEdit_pipeCost</tabstop>
+  <tabstop>lineEdit_connectionCost</tabstop>
+  <tabstop>lineEdit_reservoirCap</tabstop>
+  <tabstop>pushButton_calcCostIncome</tabstop>
+  <tabstop>tableWidget_costTable</tabstop>
+  <tabstop>pushButton_exportData</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>
