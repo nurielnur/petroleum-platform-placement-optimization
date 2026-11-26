@@ -27,8 +27,9 @@ Everything is shown on an interactive map in a PyQt5 GUI, and the per-well resul
 
 ## Screenshot
 
-<!-- TODO: add a screenshot of the application to docs/screenshot.png -->
 ![Application screenshot](docs/screenshot.png)
+
+*100 wells in 5 clusters, served by 5 K-Means platforms linked to the top-left corner by a minimum spanning tree.*
 
 ## Method
 
