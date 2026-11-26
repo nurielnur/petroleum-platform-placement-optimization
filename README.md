@@ -75,9 +75,7 @@ venv\Scripts\activate        # Windows
 pip install -r requirements.txt
 ```
 
-> `requirements.txt` includes `pywin32`, which only installs on Windows. On other platforms, remove that line first.
-
-Main dependencies: PyQt5, NumPy, OpenCV, scikit-learn, pandas, openpyxl.
+Dependencies: PyQt5, NumPy, OpenCV, scikit-learn, pandas and openpyxl (used by pandas for the Excel export).
 
 ## Usage
 
@@ -122,7 +120,6 @@ In the demo window, press `n` to generate a new scenario and `q` to quit.
 - [ ] Base income on per-well reservoir capacity and recovery rate
 - [ ] Optimize the number of platforms automatically for maximum profit
 - [ ] Load real well coordinates from a file
-- [ ] Trim `requirements.txt` to runtime dependencies only
 
 ## Author
 
