@@ -115,13 +115,13 @@ In the demo window, press `n` to generate a new scenario and `q` to quit.
 | `MainWindow.py` | Code generated from an earlier UI layout (not used by `gui.py`) |
 | `requirements.txt` | Python dependencies |
 
-## Roadmap
+## Possible Improvements
 
-- [ ] Implement **Weighted K-Means** (already listed in the GUI, not implemented yet)
-- [ ] Add more clustering and placement methods for comparison
-- [ ] Base income on per-well reservoir capacity and recovery rate
-- [ ] Optimize the number of platforms automatically for maximum profit
-- [ ] Load real well coordinates from a file
+- Implement **Weighted K-Means** (already listed in the GUI, not implemented yet)
+- Add more clustering and placement methods for comparison
+- Base income on per-well reservoir capacity and recovery rate
+- Optimize the number of platforms automatically for maximum profit
+- Load real well coordinates from a file
 
 ## Author
 
