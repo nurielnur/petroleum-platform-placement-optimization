@@ -189,17 +189,17 @@ QStatusBar {
             </widget>
            </item>
            <item row="1" column="0">
-            <widget class="QLabel" name="label_numCenters">
+            <widget class="QLabel" name="label_numWellClusters">
              <property name="text">
               <string>Number of Well Clusters</string>
              </property>
              <property name="buddy">
-              <cstring>lineEdit_numCenters</cstring>
+              <cstring>lineEdit_numWellClusters</cstring>
              </property>
             </widget>
            </item>
            <item row="1" column="1">
-            <widget class="QLineEdit" name="lineEdit_numCenters">
+            <widget class="QLineEdit" name="lineEdit_numWellClusters">
              <property name="toolTip">
               <string>Number of groups the generated wells are scattered around</string>
              </property>
@@ -282,17 +282,17 @@ QStatusBar {
             </widget>
            </item>
            <item row="1" column="0">
-            <widget class="QLabel" name="label_clusterCenters">
+            <widget class="QLabel" name="label_numPlatforms">
              <property name="text">
               <string>Number of Platforms</string>
              </property>
              <property name="buddy">
-              <cstring>lineEdit_clusterCenters</cstring>
+              <cstring>lineEdit_numPlatforms</cstring>
              </property>
             </widget>
            </item>
            <item row="1" column="1">
-            <widget class="QLineEdit" name="lineEdit_clusterCenters">
+            <widget class="QLineEdit" name="lineEdit_numPlatforms">
              <property name="toolTip">
               <string>Number of cluster centers, i.e. platforms to place</string>
              </property>
@@ -445,17 +445,17 @@ QStatusBar {
             </widget>
            </item>
            <item row="3" column="0">
-            <widget class="QLabel" name="label_reservoirCap">
+            <widget class="QLabel" name="label_reservoirCapacity">
              <property name="text">
               <string>Reservoir Capacity (per well)</string>
              </property>
              <property name="buddy">
-              <cstring>lineEdit_reservoirCap</cstring>
+              <cstring>lineEdit_reservoirCapacity</cstring>
              </property>
             </widget>
            </item>
            <item row="3" column="1">
-            <widget class="QLineEdit" name="lineEdit_reservoirCap">
+            <widget class="QLineEdit" name="lineEdit_reservoirCapacity">
              <property name="toolTip">
               <string>Income produced by each well</string>
              </property>
@@ -848,16 +848,16 @@ QStatusBar {
  </widget>
  <tabstops>
   <tabstop>lineEdit_numWells</tabstop>
-  <tabstop>lineEdit_numCenters</tabstop>
+  <tabstop>lineEdit_numWellClusters</tabstop>
   <tabstop>pushButton_drawData</tabstop>
   <tabstop>comboBox_clusteringMethod</tabstop>
-  <tabstop>lineEdit_clusterCenters</tabstop>
+  <tabstop>lineEdit_numPlatforms</tabstop>
   <tabstop>comboBox_startingPoint</tabstop>
   <tabstop>pushButton_findCenters</tabstop>
   <tabstop>lineEdit_platformCost</tabstop>
   <tabstop>lineEdit_pipeCost</tabstop>
   <tabstop>lineEdit_connectionCost</tabstop>
-  <tabstop>lineEdit_reservoirCap</tabstop>
+  <tabstop>lineEdit_reservoirCapacity</tabstop>
   <tabstop>pushButton_calcCostIncome</tabstop>
   <tabstop>tableWidget_costTable</tabstop>
   <tabstop>pushButton_exportData</tabstop>
