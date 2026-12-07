@@ -34,16 +34,16 @@ Everything is shown on an interactive map in a PyQt5 GUI, and the per-well resul
 ## Method
 
 ### 1. Well data generation
-`create_centered_well_data` in `data_creation.py` picks random cluster centers within 5–95% of the area size. It then generates wells around them, offsetting each well by up to ±10% of the area size in each axis. The wells are spread evenly across the centers and shuffled.
+`generate_clustered_wells` in `data_creation.py` picks random cluster centers within 5–95% of the area size. It then generates wells around them, offsetting each well by up to ±10% of the area size in each axis. The wells are spread evenly across the centers and shuffled.
 
 ### 2. Platform placement (clustering)
 The well coordinates are clustered with scikit-learn's `KMeans`. Each cluster center becomes a platform, and each well is assigned to the platform of its cluster. The well-to-platform distance is the Euclidean distance between them.
 
 ### 3. Platform network (minimum spanning tree)
-`prim_MST2` builds a minimum spanning tree over the starting point plus all platform centers, with Euclidean distance as the edge weight. The tree is the shortest total length of connection pipeline that links every platform to the network.
+`prim_minimum_spanning_tree` in `data_creation.py` builds a minimum spanning tree over the starting point plus all platform centers, with Euclidean distance as the edge weight. The tree is the shortest total length of connection pipeline that links every platform to the network.
 
 ### 4. Cost and income model
-`calculate_cost_and_income` computes:
+`calculate_cost_and_income` in `data_creation.py` computes:
 
 ```
 Total Cost = N_platforms × C_platform
@@ -98,7 +98,7 @@ The status bar at the bottom confirms each step.
 There is also a standalone OpenCV demo without the GUI:
 
 ```bash
-python data_creation.py
+python demo.py
 ```
 
 In the demo window, press `n` to generate a new scenario and `q` to quit.
@@ -108,19 +108,20 @@ In the demo window, press `n` to generate a new scenario and `q` to quit.
 | File | Description |
 |---|---|
 | `gui.py` | Main application: PyQt5 window, event handlers, drawing and export |
-| `data_creation.py` | Well data generation, Euclidean distance, Prim's MST, cost/income model, standalone demo |
-| `objects.py` | `Reservoir` (well), `Platform` and `Area` classes |
-| `MainWindow2.ui` | Qt Designer layout used by the GUI |
-| `MainWindow.ui`, `MainWindow.py` | Earlier UI layout and its generated Python code (not used by `gui.py`) |
+| `main_window.ui` | Qt Designer layout used by the GUI |
+| `data_creation.py` | Well data generation, Euclidean distance, Prim's minimum spanning tree, cost/income model |
+| `models.py` | `Well`, `Platform` and `Area` classes |
+| `demo.py` | Standalone OpenCV demo without the GUI |
+| `MainWindow.py` | Code generated from an earlier UI layout (not used by `gui.py`) |
 | `requirements.txt` | Python dependencies |
 
-## Roadmap
+## Possible Improvements
 
-- [ ] Implement **Weighted K-Means** (already listed in the GUI, not implemented yet)
-- [ ] Add more clustering and placement methods for comparison
-- [ ] Base income on per-well reservoir capacity and recovery rate
-- [ ] Optimize the number of platforms automatically for maximum profit
-- [ ] Load real well coordinates from a file
+- Implement **Weighted K-Means** (already listed in the GUI, not implemented yet)
+- Add more clustering and placement methods for comparison
+- Base income on per-well reservoir capacity and recovery rate
+- Optimize the number of platforms automatically for maximum profit
+- Load real well coordinates from a file
 
 ## Author
 
